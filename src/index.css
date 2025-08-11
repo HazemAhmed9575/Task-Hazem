@@ -1,0 +1,89 @@
+@import "tailwindcss";
+/* *{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0; */
+.fm1 {
+  font-family: Avenir Next Cyr, system-ui !important;
+  font-weight: 500;
+}
+
+@property --bg-deg {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rotate-gradient {
+  from {
+    --bg-deg: 0deg;
+  }
+  to {
+    --bg-deg: 360deg;
+  }
+}
+
+.bg-rotating-linear {
+  --bg-in-color: rgba(95, 41, 173, 0.5) -6.75%, rgba(219, 60, 137, 0.5) 19.87%,
+    hsla(15, 59%, 71%, 0.5) 46.49%, rgba(50, 102, 196, 0.5) 73.1%,
+    rgba(54, 9, 85, 0.5) 99.72%;
+
+  --bg-deg: 0deg;
+
+  animation: rotate-gradient 10s linear infinite;
+  background-image: linear-gradient(var(--bg-deg), var(--bg-in-color));
+
+  transition: --bg-deg 0.5s;
+
+  background-color: #fff;
+
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-rotating-linear {
+    animation: none;
+  }
+}
+
+.i-play {
+  aspect-ratio: 225/265;
+  background-color: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  display: inline-block;
+  height: 0.65em;
+  width: 0.7em;
+  transition: transform 0.2s ease-in-out;
+}
+
+@keyframes micro-right {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.i-play:hover {
+  animation: micro-right 0.3s cubic-bezier(0.17, 0.67, 0.63, 1.55);
+}
+
+
+.i-play.w-image {
+  background: url(https://palmjumeirah.fivehotelsandresorts.com/wp-content/themes/five-palm-hr/images/holograph-new.png) no-repeat 100%;
+  background-size: cover;
+}
+
+
+#footer.footer-reveal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: -50;
+}
