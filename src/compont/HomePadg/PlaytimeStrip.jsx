@@ -1,158 +1,146 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+
+// خليه ثابت خارج الكومبوننت
+const VIDEOS = [
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/The-Penthouse.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Logo_Penthouse-1-black.svg",
+    label: "THE PENTHOUSE",
+  },
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2025/01/AA-1-Bohemia-Front-Video.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/bohemia-logo.svg",
+    label: "BOHEMIA",
+  },
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Maiden-Shanghai-1.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Logo_Maiden-1-1.svg",
+    label: "GOURMET CHINESE CUISINE",
+  },
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Cinque.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/cinque-1-1-1-1.svg",
+    label: "CINQUE",
+  },
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Bling2.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/06/Logo_Bling-1.svg",
+    label: "BLING",
+  },
+  {
+    src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Social-Pool4.mp4",
+    img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/06/Logo_Social_Pool-1.svg",
+    label: "THE SOCIAL POOL",
+  },
+];
 
 export default function PlaytimeSection() {
-  const CONTAINER_MAX = 1200; 
-  const GAP = 28; 
-  const CARD_W = 300; 
-  const ASPECT = 9 / 16;
-
   const railRef = useRef(null);
-  const [gutter, setGutter] = useState(16);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
-  const computeGutter = () => {
-    const vw = window.innerWidth;
-    setGutter(Math.max((vw - CONTAINER_MAX) / 2, 16));
-  };
-
-  const checkEnds = () => {
+  // تحديث حالة الأطراف
+  const updateEnds = () => {
     const el = railRef.current;
     if (!el) return;
-    const tol = 4; 
+    const tol = 2;
     setAtStart(el.scrollLeft <= tol);
     setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - tol);
   };
 
   useEffect(() => {
-    computeGutter();
-    window.addEventListener("resize", computeGutter);
-    const el = railRef.current;
-    checkEnds();
-    el?.addEventListener("scroll", checkEnds, { passive: true });
-    return () => {
-      window.removeEventListener("resize", computeGutter);
-      el?.removeEventListener("scroll", checkEnds);
-    };
+    updateEnds(); // أول مرة
   }, []);
 
-  const videos = useMemo(
-    () => [
-      {
-        src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/The-Penthouse.mp4",
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Logo_Penthouse-1-black.svg",
-        label: "THE PENTHOUSE",
-      },
-      {
-        src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2025/01/AA-1-Bohemia-Front-Video.mp4",
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/bohemia-logo.svg",
-    
-        label: "BOHEMIA",
-      },
-      {
-        src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Maiden-Shanghai-1.mp4",
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Logo_Maiden-1-1.svg",
-        label: "GOURMET CHINESE CUISINE",
-      },
-      {
-        src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/Cinque.mp4",
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/09/cinque-1-1-1-1.svg",
-        label: "CINQUE",
-      },
-      { src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Bling2.mp4", 
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/06/Logo_Bling-1.svg",
-        
-        label: "BLING" },
-      {
-        src: "https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/10/Social-Pool4.mp4",
-        img:"https://palmjumeirah.fivehotelsandresorts.com/wp-content/uploads/2024/06/Logo_Social_Pool-1.svg",
-        label: "THE SOCIAL POOL",
-      },
-    ],
-    []
-  );
+  // خطوة الاسكرول حسب أول كارت فعليًا
+  const getStep = () => {
+    const card = railRef.current?.querySelector("[data-card]");
+    return card ? card.getBoundingClientRect().width + 16 : 280; // fallback
+  };
 
   const scrollByCard = (dir = 1) => {
     const el = railRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * (CARD_W + GAP), behavior: "smooth" });
+    el.scrollBy({ left: dir * getStep(), behavior: "smooth" });
   };
 
   return (
-    <section className="w-full bg-white py-20">
-      <div className="mx-auto max-w-[1200px] ">
-        <div className="flex items-center justify-between">
+    <section className="w-full bg-white py-12 md:py-20">
+      <div className="mx-auto max-w-[1400px] px-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <h2 className="text-3xl md:text-[44px] font-extrabold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-[44px] font-extrabold tracking-tight">
               IT’S PLAYTIME <i className="i-play w-image"></i>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex justify-end items-center gap-2">
             <button
-              className={`p-2 rounded-full ${
-                atStart ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"
+              className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-sm border border-gray-200 bg-gray-50 transition ${
+                atStart ? "opacity-40 cursor-not-allowed" : "hover:bg-gray-100"
               }`}
               onClick={() => scrollByCard(-1)}
-              disabled={atStart}>
-              <img
-                src="https://palmjumeirah.fivehotelsandresorts.com/wp-content/themes/five-palm-hr/images/svg/dark/arrow-left.svg"
-                alt=""
-                loading="lazy"
-                width="16"
-                height="16"
-              />
+              disabled={atStart}
+              aria-label="Previous"
+            >
+              <span className="text-gray-600 text-lg">←</span>
             </button>
+
             <button
-              className={`p-2 rounded-full ${
-                atEnd ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"
+              className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-sm border border-gray-200 bg-gray-50 transition ${
+                atEnd ? "opacity-40 cursor-not-allowed" : "hover:bg-gray-100"
               }`}
               onClick={() => scrollByCard(1)}
-              disabled={atEnd}>
-              <img
-                src="https://palmjumeirah.fivehotelsandresorts.com/wp-content/themes/five-palm-hr/images/svg/dark/arrow-right.svg"
-                alt=""
-                loading="lazy"
-                width="16"
-                height="16"
-              />
+              disabled={atEnd}
+              aria-label="Next"
+            >
+              <span className="text-gray-600 text-lg">→</span>
             </button>
           </div>
         </div>
       </div>
 
+      {/* السلايدر */}
       <div
         ref={railRef}
-        className="mx-auto my-8 px-4 md:px-6 overflow-x-hidden whitespace-nowrap scroll-smooth"
-        style={{ paddingLeft: gutter, paddingRight: gutter }}>
-        {videos.map((video, index) => (
+        onScroll={updateEnds}
+        className="mx-auto my-8 overflow-x-auto whitespace-nowrap scroll-smooth no-scrollbar px-4 md:pl-45"
+      >
+        {VIDEOS.map((video, index) => (
           <div
             key={index}
-            className="inline-block  mx-2 md:mx-6 mb-6 relative">
-                <div className="flex items-center justify-center ">
-                    <img src={video.img} className="h-[88px]" alt=""  />
-                </div>
-                <div className=" my-5 h-[380px] w-[250px] bg-black text-center">
+            data-card
+            className="inline-block mx-2 md:mx-4 mb-6 align-top"
+          >
+            <div className="flex items-center justify-center">
+              <img
+                src={video.img}
+                className="h-16 sm:h-[88px] object-contain"
+                alt={video.label}
+                loading="lazy"
+              />
+            </div>
 
-            <video
-              className=" w-100 h-100 object-cover rounded-lg"
-              src={video.src}
-              autoPlay
-              loop
-              muted
-              playsInline
-            />
-                </div>
-          
+            <div className="my-4 h-[240px] w-[160px] sm:h-[300px] sm:w-[200px] md:h-[380px] md:w-[250px] bg-black text-center">
+              <video
+                className="w-full h-full object-cover rounded-lg"
+                src={video.src}
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            </div>
           </div>
         ))}
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-4 md:px-6 mt-10 md:mt-14 border-t border-black/20 pt-8 grid md:grid-cols-2 gap-10">
-        <h3 className="text-3xl md:text-[40px] font-extrabold leading-tight tracking-tight">
+      {/* النص السفلي */}
+      <div className="mx-auto max-w-[1400px] px-4 mt-10 md:mt-14 border-t border-black pt-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
           A CELEBRATORY <br className="hidden md:block" /> EXPERIENCE
         </h3>
-        <p className="text-[15px] leading-7 opacity-80">
+        <p className="font-light text-base sm:text-lg leading-relaxed">
           Dubbed the Hottest Hotel in Dubai, Indulge Yourself at our
           Dare-to-be-Different Immersive Playground. Rediscover your Senses with
           our nonstop entertainment lineup, award-winning dining, top nightlife,
@@ -161,8 +149,6 @@ export default function PlaytimeSection() {
           Resort.
         </p>
       </div>
-
-      
     </section>
   );
 }

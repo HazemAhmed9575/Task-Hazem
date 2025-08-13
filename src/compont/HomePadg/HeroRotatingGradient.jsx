@@ -11,7 +11,7 @@ const defaultItems = [
     img: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    title: "FREE HALF BOARD OFFER",
+    title: "FREE HALF <br/> BOARD OFFER",
     img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1600&auto=format&fit=crop",
   },
 ];
@@ -22,29 +22,34 @@ export default function HeroGradient({
   items = defaultItems,
 }) {
   return (
-    <section className=" relative flex flex-col pb-5 justify-center items-center w-full overflow-hidden text-white">
+    <section className=" relative flex flex-col  justify-center items-center w-full  text-white">
       <div className="absolute inset-0 -z-10 bg-rotating-linear" />
 
-      <header className=" fm1 pt-28 md:pt-36 px-5 md:px-6 text-center">
-        <h1 className="mx-auto max-w-[50rem]  tracking-tight text-4xl md:text-6xl lg:text-7xl leading-[1.05] whitespace-pre-line">
+      <header className="  pt-28 md:pt-36 px-5 md:px-6 text-center">
+        <h1 className="mx-auto max-w-[50rem]  tracking-tight text-4xl md:text-6xl lg:text-7xl leading-[1.05] whitespace-pre-line scale-x-[1.25] md:scale-x-[1.3] ">
           {heading}
         </h1>
-        <div className="mx-auto my-5 h-px w-28 md:w-40 bg-white" />
-        <p className="mx-auto max-w-[50rem] text-sm md:text-base opacity-90">
+
+        <p className="mx-auto max-w-[50rem] text-sm md:text-base  ">
           {description}
         </p>
       </header>
+      <strong className="text-center">
+        Enjoy complimentary group yoga with all room bookings.
+      </strong>
 
-      <div className="mx-auto max-w-[1400px] py-10 px-5 md:px-6">
-        <div className="mt-6 md:mt-10 rounded-md bg-transparent md:bg-white md:text-black p-5 md:p-8 shadow-none md:shadow-xl">
+      <div className="mx-auto max-w-[1400px] py-10 px-5 md:px-6 mb-10">
+        <div className=" rounded-md bg-transparent md:bg-white md:text-black p-5 md:p-8 shadow-none md:shadow-xl">
           <h2 className=" md:text-black text-[1.75rem] leading-[0.9]  uppercase text-center tracking-wider mb-8 md:mb-10">
             ROOM OFFERS AT FIVE
           </h2>
 
-       
           <div className="grid gap-5 md:grid-cols-3">
             {items.map((o, i) => (
-              <a key={i} href="#" className="group block bg-white text-center rounded-md overflow-hidden">
+              <a
+                key={i}
+                href="#"
+                className="group block text-black  bg-white text-center rounded-md overflow-hidden">
                 <div className=" aspect-[515/351]">
                   <img
                     src={o.img}
@@ -53,17 +58,27 @@ export default function HeroGradient({
                     loading="lazy"
                   />
                 </div>
-                <div className="relative inline-block  font-bold uppercase tracking-wide leading-[0.95] px-0 pt-5 pb-2 text-[1.05rem]">
-                  {o.title}
-                  <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-current origin-right scale-x-0 transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" />
-                </div>
+                <div
+                  className=" relative inline-block font-bold uppercase scale-x-[1.25] md:scale-x-[1.3] 
+    px-0 pt-5 pb-2  lg:text-[2rem]
+    after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-black
+    after:w-full after:scale-x-0 after:origin-left after:transition-transform after:duration-300
+    hover:after:scale-x-100 hover:after:origin-left
+  "
+                  onMouseLeave={(e) => {
+                    e.currentTarget.classList.add("after:origin-right");
+                    e.currentTarget.classList.remove("after:origin-left");
+                    setTimeout(() => {
+                      e.currentTarget.classList.add("after:origin-left");
+                      e.currentTarget.classList.remove("after:origin-right");
+                    }, 300);
+                  }}
+                  dangerouslySetInnerHTML={{ __html: o.title }}></div>
               </a>
             ))}
           </div>
         </div>
       </div>
-
-     
     </section>
   );
 }

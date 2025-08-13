@@ -35,7 +35,7 @@ export default function PressSection() {
   ];
 
   return (
-    <section className="w-full bg-white pb-40 shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1)] ">
+    <section className="w-full bg-white pb-20 shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1)] ">
       <div className="mx-auto max-w-[1200px] px-4 md:px-6 pt-12 md:pt-16">
         {/* header */}
         <div className="mb-6 flex items-center justify-between">

@@ -24,7 +24,7 @@ const defaultItems = [
   },
 ];
 
-function Marquee({ text = "COME PLAY", speed = 55, direction = "left" }) {
+function Marquee({ text = "COME PLAY", speed = 0, direction = "left" }) {
   // direction: "left" | "right"
   return (
     <div className="relative w-full overflow-hidden bg-white  text-black ">
@@ -38,58 +38,45 @@ function Marquee({ text = "COME PLAY", speed = 55, direction = "left" }) {
         {[...Array(2)].map((_, i) => (
           <div
             key={i}
-            className="flex  shrink-0 items-center gap-6 font-bold  uppercase  ">
+            className="flex  shrink-0 items-center gap-10 font-bold  uppercase  ">
             {Array.from({ length: 20 }).map((__, j) => (
-              <span key={`${i}-${j}`} className="opacity-90">
-                {text} <span className="opacity-50">►</span>
+              <span
+                key={`${i}-${j}`}
+                className=" scale-x-[1.25] md:scale-x-[1.3]  ">
+                {text} <i className="i-play"></i>
               </span>
             ))}
           </div>
         ))}
       </div>
-
-      {/* local styles */}
-      <style>{`
-        .marquee {
-          animation-name: marquee-scroll;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-        @keyframes marquee-scroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-function AwardCard({ item }) {
-  return (
-    <div className=" p-5 ">
-      {item.logo ? (
-        <img src={item.logo} className=" bg-black object-contain invert " />
-      ) : (
-        <div className="h-12 w-12 rounded-full border border-white/30" />
-      )}
     </div>
   );
 }
 
 export default function AwardsMarquee() {
   return (
-    <section className="relative w-full">
-      <Marquee text="COME PLAY" speed={10} direction="right" />
+    <section id="ticker" className="relative w-full">
+      <Marquee text="COME PLAY" speed={9} direction="right" />
 
-      <div className="  bg-black">
-        <div className="flex ">
+      <div className="w-full bg-black flex justify-end">
+        <div className="flex bg-black w-full justify-end gap-4 overflow-x-hidden px-4  ">
           {defaultItems.map((item, idx) => (
-            <AwardCard key={idx} item={item} />
+            <div key={idx} className="shrink-0 snap-center">
+              <div
+                className=" flex items-center justify-center rounded-xl bg-black w-28 sm:w-36 md:w-44  lg:w-52  xl:w-50  ">
+                <img
+                  src={item.logo}
+                  alt=""
+                  className="max-h-full max-w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           ))}
         </div>
       </div>
 
-      <Marquee text="COME PLAY" speed={10} direction="left" />
+      <Marquee text="COME PLAY" speed={9} direction="left" />
     </section>
   );
 }

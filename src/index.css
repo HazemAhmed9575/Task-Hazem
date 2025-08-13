@@ -3,10 +3,23 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0; */
-.fm1 {
-  font-family: Avenir Next Cyr, system-ui !important;
-  font-weight: 500;
+
+
+
+body {
+  font-family: 'PT Sans', system-ui, sans-serif;
+      font-weight: 700;
+      
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 
 @property --bg-deg {
   syntax: "<angle>";
@@ -87,3 +100,14 @@
     width: 100%;
     z-index: -50;
 }
+
+
+.marquee {
+          animation-name: marquee-scroll;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+        @keyframes marquee-scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }

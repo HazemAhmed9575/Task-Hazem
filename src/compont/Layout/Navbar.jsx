@@ -100,7 +100,7 @@ export default function Navbar() {
         }`}
         role="dialog"
         aria-modal="true">
-        <div className="mx-auto flex h-full max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto flex h-full max- px-4 sm:px-6">
           <div className="relative flex-1 overflow-y-auto py-20 pr-10">
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,transparent_45%,rgba(0,0,0,0.03)_46%,rgba(0,0,0,0.03)_54%,transparent_55%)] bg-[length:220px_220px]" />
 
@@ -152,19 +152,19 @@ export default function Navbar() {
       </div>
 
 
-       <div className="fixed bottom-6 right-6 z-50 flex space-x-2">
+       <div className="fixed bottom-0 md:right-1  md:bottom-15  z-50 flex ">
       {/* Book a Room */}
-      <button className="flex items-center bg-black text-white px-4 py-2 space-x-1 border border-gray-700 hover:bg-gray-900 transition-all">
-        <span className="font-bold">BOOK A</span>
-        <span className="text-pink-400 font-bold ml-1">ROOM</span>
-        <FaArrowRight className="ml-2" size={12} />
+      <button className="flex items-center gap-4 bg-black text-xl text-white px-6 py-4 space-x-1 border border-gray-700 hover:bg-gray-900 transition-all">
+        <span className="font-bold">BOOK A  <span className="text-pink-400 font-bold ml-1">ROOM</span></span>
+       
+       <i className="i-play"></i>
       </button>
 
       {/* Book a Table */}
-      <button className="flex items-center bg-black text-white px-4 py-2 space-x-1 border border-gray-700 hover:bg-gray-900 transition-all">
-        <span className="font-bold">BOOK A</span>
-        <span className="text-blue-400 font-bold ml-1">TABLE</span>
-        <FaArrowRight className="ml-2" size={12} />
+      <button className="flex  items-center gap-4 bg-black text-xl text-white px-5 py-4 space-x-1 border border-gray-700 hover:bg-gray-900 transition-all">
+        <span className="font-bold ">BOOK A <span className="text-blue-400 font-bold ml-1">TABLE</span></span>
+        
+        <i className="i-play"></i>
       </button>
     </div>
     </>
